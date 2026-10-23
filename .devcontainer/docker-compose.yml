@@ -1,8 +1,39 @@
+# =====================================================================
+# 【環境ごとに確認・変更する箇所】には「★」を付けています。
+# 基本的にはそのままで Apple Silicon / Intel どちらの Mac でも動きます。
+# =====================================================================
+
+# ★ プロジェクト名。同じ Mac で別の論文用にこのテンプレートを複数 clone する場合は、
+#   重複しないように変更してください(例: bigcomp2027-paper-a)。
+name: bigcomp2027-latex
+
 services:
   texlive-ja:
     build: .
+
+    # ★ CPU アーキテクチャ。通常は Docker が自動で選ぶため指定不要です。
+    #   ビルドに失敗する・極端に遅い場合のみ、自分の Mac に合わせてコメントを外してください。
+    #     Apple Silicon (M1/M2/M3/M4 など) : linux/arm64
+    #     Intel Mac                         : linux/amd64
+    #   確認方法: ターミナルで `uname -m` → arm64 なら Apple Silicon、x86_64 なら Intel
+    # platform: linux/arm64
+
+    # ★ コンテナ名を固定したい場合のみコメントを外してください。
+    #   固定すると、同じ名前のコンテナが既にある Mac では起動に失敗します。
+    # container_name: bigcomp2027-latex
+
     command: sleep infinity
 
     volumes:
+      # リポジトリ全体をコンテナの /workdir にマウントする(変更不要)
       - ../:/workdir:delegated
+
+      # ★ ホストの Git 設定(ユーザー名・メール)をコンテナ内でも使うための設定。
+      #   ~/.gitconfig が存在しない Mac では、Docker が空の「ディレクトリ」を作ってしまい
+      #   コンテナ内の git が壊れます。次のどちらかで対応してください。
+      #     (a) 先にホストで設定する:
+      #         git config --global user.name "Your Name"
+      #         git config --global user.email "you@example.com"
+      #     (b) コンテナ内で git を使わないなら、下の1行をコメントアウトする
+      #   ※ ${HOME} は各 Mac のホームディレクトリに自動で置き換わるため書き換え不要です。
       - ${HOME}/.gitconfig:/root/.gitconfig:ro

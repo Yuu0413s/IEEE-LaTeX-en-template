@@ -1,5 +1,5 @@
 {
-    "name": "LaTeX-Container",
+    "name": "BigComp2027 LaTeX (IEEE)",
     "dockerComposeFile": "docker-compose.yml",
     "service": "texlive-ja",
     "workspaceFolder": "/workdir",
