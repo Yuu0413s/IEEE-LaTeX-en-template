@@ -1,0 +1,39 @@
+{
+    "name": "LaTeX-Container",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "texlive-ja",
+    "workspaceFolder": "/workdir",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "james-yu.latex-workshop"
+            ],
+            "settings": {
+                "latex-workshop.latex.tools": [
+                    {
+                        "name": "latexmk",
+                        "command": "latexmk",
+                        "args": [
+                            "%DOC%"
+                        ]
+                    }
+                ],
+                "latex-workshop.latex.recipes": [
+                    {
+                        "name": "latexmk",
+                        "tools": [
+                            "latexmk"
+                        ]
+                    }
+                ],
+                "latex-workshop.latex.autoBuild.run": "onSave",
+                "latex-workshop.view.pdf.viewer": "tab",
+                "files.exclude": {
+                    "**/*.dvi": true,
+                    "**/*.synctex.gz": true
+                }
+            }
+        }
+    },
+    "remoteUser": "root"
+}

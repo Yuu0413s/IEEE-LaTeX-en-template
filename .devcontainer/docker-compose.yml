@@ -1,0 +1,8 @@
+services:
+  texlive-ja:
+    build: .
+    command: sleep infinity
+
+    volumes:
+      - ../:/workdir:delegated
+      - ${HOME}/.gitconfig:/root/.gitconfig:ro
