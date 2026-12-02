@@ -1,4 +1,4 @@
-# bigcomp2027-LaTeX-en-template
+# IEEE-LaTeX-en-template
 
 IEEE 公式の会議論文テンプレート（IEEEtran）を、**Docker + VSCode** でコンパイルするためのテンプレートです。
 自分の PC に TeX Live をインストールしなくても、コンテナ（PC の中に作る使い捨ての Linux 環境）の中で英語論文の PDF を作れます。
