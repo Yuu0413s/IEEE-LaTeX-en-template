@@ -277,5 +277,5 @@ latexmk -C
 
 ## 謝辞・ライセンス
 
-- Docker / VSCode の設定は korosuke613/texlive-ja-devcontainer-template から着想を得ています。作成に快くご許可をくださった korosuke613 様、誠にありがとうございます。
+- Docker / VSCode の設定は korosuke613/texlive-ja-devcontainer-template から着想を得ています。
 - `paper/` 内の IEEEtran 関連ファイルは IEEE が配布しているもので、LaTeX Project Public License（LPPL）v1.3 で配布されています。
